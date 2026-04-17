@@ -1,0 +1,43 @@
+<div style={{ padding: 20, fontFamily: "Arial" }}>
+      <h2>🎟 Event Ticket Booking</h2>
+
+      {/* Event Details */}
+      <div style={{ border: "1px solid gray", padding: 10, marginBottom: 20 }}>
+        <h3>Event Details</h3>
+        <p><b>Name:</b> {event.name}</p>
+        <p><b>Department:</b> {event.department}</p>
+        <p><b>Date:</b> {event.date}</p>
+        <p><b>Time:</b> {event.time}</p>
+        <p><b>Venue:</b> {event.venue}</p>
+        <p><b>Price:</b> ₹{event.price}</p>
+        <p><b>Available Tickets:</b> {availableTickets}</p>
+      </div>
+
+      {/* Booking Form */}
+      <form onSubmit={handleSubmit} style={{ border: "1px solid gray", padding: 10 }}>
+        <h3>Book Tickets</h3>
+
+        <input name="name" placeholder="Name" value={form.name} onChange={handleChange} /><br /><br />
+        <input name="email" placeholder="Email" value={form.email} onChange={handleChange} /><br /><br />
+        <input name="dept" placeholder="Department" value={form.dept} onChange={handleChange} /><br /><br />
+        <input name="tickets" type="number" placeholder="No. of Tickets" value={form.tickets} onChange={handleChange} /><br /><br />
+
+        <button type="submit">Book</button>
+        <button type="button" onClick={resetForm} style={{ marginLeft: 10 }}>Reset</button>
+
+        {error && <p style={{ color: "red" }}>{error}</p>}
+      </form>
+
+      {/* Success Message */}
+      {success && (
+        <div style={{ marginTop: 20, border: "1px solid green", padding: 10 }}>
+          <h3>Booking Confirmed ✅</h3>
+          <p><b>Name:</b> {success.name}</p>
+          <p><b>Event:</b> {event.name}</p>
+          <p><b>Tickets:</b> {success.tickets}</p>
+          <p><b>Total Amount:</b> ₹{success.total}</p>
+        </div>
+      )}
+    </div>
+  );
+}
